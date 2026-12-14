@@ -1,14 +1,14 @@
 (function(){
   const $ = id => document.getElementById(id);
-  const SAMPLE = `Kumari Sanjana – Final-year B.Tech Computer Science Engineering
+  const SAMPLE = `B.Tech Computer Science graduate
 
 Skills: Python, SQL, Excel, Power BI, pandas, numpy, scikit-learn, data cleaning, data visualization, Git, GitHub, Streamlit.
 
 Projects:
-- Customer Churn Prediction Dashboard: cleaned a telecom dataset with pandas, trained a random forest model, and built a Power BI dashboard of churn KPIs for business stakeholders.
-- AI Customer Support Assistant: built an NLP text classification pipeline and a Streamlit demo.
+- Customer Churn Prediction: cleaned a dataset with pandas, trained a machine learning model, and evaluated its performance.
+- Data Analytics Dashboard: used SQL and Power BI to explore business data and present key metrics.
 
-Education: B.Tech in Computer Science Engineering. Strong communication and problem solving; presented project results to peers and faculty.`;
+Education: Bachelor of Technology in Computer Science Engineering. Strong communication and problem-solving skills.`;
 
   let last = null;
 
@@ -113,8 +113,10 @@ Education: B.Tech in Computer Science Engineering. Strong communication and prob
           det.textContent = "No text found in this PDF. It may be a scanned image. Paste your resume text instead.";
           return;
         }
-      } else {
+      } else if (f.type === "text/plain" || /\.txt$/i.test(f.name)){
         text = await f.text();
+      } else {
+        throw new Error("Please upload a PDF or TXT file.");
       }
       $("resume").value = text;
       analyze();
